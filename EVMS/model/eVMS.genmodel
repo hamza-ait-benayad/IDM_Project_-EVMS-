@@ -1,10 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/EVMS/src-gen" creationIcons="false" editDirectory="/EVMS.edit/src-gen"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/EVMS/src-gen" creationIcons="false" editDirectory="/EVMS.edit/src-gen"
     editorDirectory="/EVMS.editor/src-gen" modelPluginID="EVMS" modelName="EVMS" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     codeFormatting="true" importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0"
     copyrightFields="false" operationReflection="true" importOrganizing="true">
   <foreignModel>eVMS.ecore</foreignModel>
   <testsDirectory xsi:nil="true"/>
-  <genPackages prefix="EVMS" disposableProviderFactory="true" ecorePackage="eVMS.ecore#/"/>
+  <genPackages prefix="EVMS" disposableProviderFactory="true" ecorePackage="eVMS.ecore#/">
+    <genClasses ecoreClass="eVMS.ecore#//Enseignant">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Enseignant/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Enseignant/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Enseignant/prenom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Enseignant/email"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Enseignant/evenements"/>
+    </genClasses>
+    <genClasses ecoreClass="eVMS.ecore#//Evenement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Evenement/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Evenement/titre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Evenement/description"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Evenement/dateDebut"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Evenement/dateFin"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Evenement/enseignant"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Evenement/inscriptions"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Evenement/lieu"/>
+    </genClasses>
+    <genClasses ecoreClass="eVMS.ecore#//Participant">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Participant/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Participant/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Participant/prenom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Participant/email"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Participant/inscriptions"/>
+    </genClasses>
+    <genClasses ecoreClass="eVMS.ecore#//Inscription">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Inscription/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Inscription/dateInscription"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Inscription/statut"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Inscription/evenement"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Inscription/participant"/>
+    </genClasses>
+    <genClasses ecoreClass="eVMS.ecore#//Lieu">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Lieu/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Lieu/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Lieu/adresse"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Lieu/capacite"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Lieu/evenements"/>
+    </genClasses>
+  </genPackages>
 </genmodel:GenModel>

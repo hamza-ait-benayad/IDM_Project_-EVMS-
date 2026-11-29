@@ -1,7 +1,16 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: EVMS
-Bundle-SymbolicName: EVMS; singleton:=true
+Bundle-Name: %pluginName
+Bundle-SymbolicName: EVMS;singleton:=true
+Automatic-Module-Name: EVMS
 Bundle-Version: 0.1.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: eVMS,
+ eVMS.impl,
+ eVMS.util
 Require-Bundle: org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.core.runtime
+Bundle-ActivationPolicy: lazy
