@@ -1,0 +1,25 @@
+# Eclipse workspace metadata
+.metadata/
+*.log
+.lock
+.lock_info
+
+# Eclipse / JDT build output
+bin/
+target/
+build/
+*.class
+
+# EMF generated sources (regenerated from the Ecore model)
+src-gen/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE settings that are machine-specific
+.idea/
+*.iml
+.vscode/
