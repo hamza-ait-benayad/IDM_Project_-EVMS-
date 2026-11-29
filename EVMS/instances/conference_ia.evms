@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eVMS:Evenement xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:eVMS="http://www.example.org/eVMS"
+    xmi:id="ev_conference"
+    id="101"
+    titre="Conférence Nationale sur l'IA et l'IDM"
+    description="Conférence plénière regroupant universitaires et industriels"
+    dateDebut="2026-12-20T08:30:00.000+0100"
+    dateFin="2026-12-20T18:00:00.000+0100">
+  <inscriptions
+      xmi:id="insc_conf_1"
+      id="1"
+      dateInscription="2026-12-10T10:00:00.000+0100"
+      statut="CONFIRMED"/>
+  <inscriptions
+      xmi:id="insc_conf_2"
+      id="2"
+      dateInscription="2026-12-11T14:20:00.000+0100"
+      statut="PENDING"/>
+</eVMS:Evenement>

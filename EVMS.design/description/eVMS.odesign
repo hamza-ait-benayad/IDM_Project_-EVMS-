@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:tool="http://www.eclipse.org/sirius/diagram/description/tool/1.1.0" xmlns:tool_1="http://www.eclipse.org/sirius/description/tool/1.1.0" name="eVMS" version="12.0.0">
+  <ownedViewpoints name="EVMSViewpoint" label="EVMS Viewpoint" modelFileExtension="evms">
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" name="EVMSDiagram" label="EVMS System Diagram" domainClass="ecore.EObject" enablePopupBars="true">
+      <defaultLayer name="Default" label="Default">
+        <nodeMappings name="EvenementNode" label="Evenement" domainClass="eVMS.Evenement" semanticCandidatesExpression="aql:self.eResource().contents->filter(eVMS::Evenement)">
+          <style xsi:type="style:SquareDescription" labelSize="10" labelExpression="aql:'Evenement: ' + self.titre" labelPosition="node" resizeKind="NSEW">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='purple']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_purple']"/>
+          </style>
+        </nodeMappings>
+        <nodeMappings name="EnseignantNode" label="Enseignant" domainClass="eVMS.Enseignant" semanticCandidatesExpression="aql:self.eResource().contents->filter(eVMS::Enseignant)">
+          <style xsi:type="style:SquareDescription" labelSize="10" labelExpression="aql:'Enseignant: ' + self.nom + ' ' + self.prenom" labelPosition="node" resizeKind="NSEW">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_blue']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_blue']"/>
+          </style>
+        </nodeMappings>
+        <nodeMappings name="LieuNode" label="Lieu" domainClass="eVMS.Lieu" semanticCandidatesExpression="aql:self.eResource().contents->filter(eVMS::Lieu)">
+          <style xsi:type="style:SquareDescription" labelSize="10" labelExpression="aql:'Lieu: ' + self.nom + ' (Cap. ' + self.capacite + ')'" labelPosition="node" resizeKind="NSEW">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_green']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_green']"/>
+          </style>
+        </nodeMappings>
+        <nodeMappings name="ParticipantNode" label="Participant" domainClass="eVMS.Participant" semanticCandidatesExpression="aql:self.eResource().contents->filter(eVMS::Participant)">
+          <style xsi:type="style:SquareDescription" labelSize="10" labelExpression="aql:'Participant: ' + self.nom + ' ' + self.prenom" labelPosition="node" resizeKind="NSEW">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_orange']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <color xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='light_orange']"/>
+          </style>
+        </nodeMappings>
+        <nodeMappings name="InscriptionNode" label="Inscription" domainClass="eVMS.Inscription" semanticCandidatesExpression="aql:self.eResource().contents->filter(eVMS::Evenement).inscriptions">
+          <style xsi:type="style:DotDescription" strokeSizeComputationExpression="1" labelSize="9" labelExpression="aql:'Inscription: ' + self.statut" resizeKind="NSEW">
+            <borderColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_gray']"/>
+            <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            <backgroundColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='gray']"/>
+          </style>
+        </nodeMappings>
+        <edgeMappings name="Evenement_Enseignant" label="Evenement_Enseignant" sourceMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EvenementNode']" targetMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EnseignantNode']" targetFinderExpression="feature:enseignant">
+          <style xsi:type="style:EdgeStyleDescription">
+            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='blue']"/>
+            <centerLabelStyleDescription labelExpression="enseignant">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            </centerLabelStyleDescription>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="Evenement_Lieu" label="Evenement_Lieu" sourceMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EvenementNode']" targetMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='LieuNode']" targetFinderExpression="feature:lieu">
+          <style xsi:type="style:EdgeStyleDescription">
+            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_green']"/>
+            <centerLabelStyleDescription labelExpression="lieu">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            </centerLabelStyleDescription>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="Evenement_Inscription" label="Evenement_Inscription" sourceMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EvenementNode']" targetMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='InscriptionNode']" targetFinderExpression="feature:inscriptions">
+          <style xsi:type="style:EdgeStyleDescription">
+            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_gray']"/>
+            <centerLabelStyleDescription labelExpression="inscriptions">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            </centerLabelStyleDescription>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="Inscription_Participant" label="Inscription_Participant" sourceMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='InscriptionNode']" targetMapping="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='ParticipantNode']" targetFinderExpression="feature:participant">
+          <style xsi:type="style:EdgeStyleDescription">
+            <strokeColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_orange']"/>
+            <centerLabelStyleDescription labelExpression="participant">
+              <labelColor xsi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+            </centerLabelStyleDescription>
+          </style>
+        </edgeMappings>
+        <toolSections name="Creation" label="Création d'entités">
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="CreateEvenement" label="Nouvel Événement" nodeMappings="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EvenementNode']">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="eVMS.Evenement" referenceName="contents">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="titre" valueExpression="Nouvel Événement"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="CreateEnseignant" label="Nouvel Enseignant" nodeMappings="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='EnseignantNode']">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="eVMS.Enseignant" referenceName="contents">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="nom" valueExpression="Nouveau Nom"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="CreateLieu" label="Nouveau Lieu" nodeMappings="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='LieuNode']">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="eVMS.Lieu" referenceName="contents">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="nom" valueExpression="Nouveau Lieu"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="CreateParticipant" label="Nouveau Participant" nodeMappings="//@ownedViewpoints[name='EVMSViewpoint']/@ownedRepresentations[name='EVMSDiagram']/@defaultLayer/@nodeMappings[name='ParticipantNode']">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:CreateInstance" typeName="eVMS.Participant" referenceName="contents">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="nom" valueExpression="Nouveau Participant"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+      </defaultLayer>
+    </ownedRepresentations>
+  </ownedViewpoints>
+</description:Group>
