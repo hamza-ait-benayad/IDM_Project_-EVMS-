@@ -1,0 +1,25 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.xtext.example.evms
+Bundle-ManifestVersion: 2
+Bundle-Name: org.xtext.example.evms
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: org.xtext.example.evms; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: EVMS,
+ org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.xtext.xbase.lib;bundle-version="2.42.0",
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: org.xtext.example.evms.formatting2,
+ org.xtext.example.evms.scoping,
+ org.xtext.example.evms,
+ org.xtext.example.evms.parser.antlr,
+ org.xtext.example.evms.serializer,
+ org.xtext.example.evms.services,
+ org.xtext.example.evms.parser.antlr.internal,
+ org.xtext.example.evms.validation,
+ org.xtext.example.evms.generator
+Import-Package: org.apache.log4j

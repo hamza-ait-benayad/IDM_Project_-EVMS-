@@ -46,5 +46,12 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eVMS.ecore#//Lieu/capacite"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference eVMS.ecore#//Lieu/evenements"/>
     </genClasses>
+    <genClasses ecoreClass="eVMS.ecore#//EVMS">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eVMS.ecore#//EVMS/enseignants"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eVMS.ecore#//EVMS/evenements"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eVMS.ecore#//EVMS/inscriptions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eVMS.ecore#//EVMS/lieux"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eVMS.ecore#//EVMS/participants"/>
+    </genClasses>
   </genPackages>
 </genmodel:GenModel>

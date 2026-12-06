@@ -18,7 +18,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="enseignant" lowerBound="1"
         eType="#//Enseignant" eOpposite="#//Enseignant/evenements"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="inscriptions" upperBound="-1"
-        eType="#//Inscription" containment="true" eOpposite="#//Inscription/evenement"/>
+        eType="#//Inscription" eOpposite="#//Inscription/evenement"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="lieu" lowerBound="1" eType="#//Lieu"
         eOpposite="#//Lieu/evenements"/>
   </eClassifiers>
@@ -46,5 +46,17 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacite" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="evenements" upperBound="-1"
         eType="#//Evenement" eOpposite="#//Evenement/lieu"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EVMS">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="enseignants" upperBound="-1"
+        eType="#//Enseignant" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evenements" upperBound="-1"
+        eType="#//Evenement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="inscriptions" upperBound="-1"
+        eType="#//Inscription" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="lieux" upperBound="-1"
+        eType="#//Lieu" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="participants" upperBound="-1"
+        eType="#//Participant" containment="true"/>
   </eClassifiers>
 </ecore:EPackage>

@@ -1,0 +1,71 @@
+
+grammar org.xtext.example.evms.Evms
+    with org.eclipse.xtext.common.Terminals
+
+import "platform:/resource/EVMS/model/eVMS.ecore" as evms
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+EVMS returns evms::EVMS:
+    {evms::EVMS}
+    'systeme' '{'
+        (
+            enseignants+=Enseignant |
+            lieux+=Lieu |
+            participants+=Participant |
+            evenements+=Evenement |
+            inscriptions+=Inscription
+        )*
+    '}'
+;
+
+Enseignant returns evms::Enseignant:
+    'enseignant' id=INT '{'
+        'nom' nom=STRING
+        'prenom' prenom=STRING
+        'email' email=STRING
+    '}'
+;
+
+Lieu returns evms::Lieu:
+    'lieu' id=INT '{'
+        'nom' nom=STRING
+        'adresse' adresse=STRING
+        'capacite' capacite=INT
+    '}'
+;
+
+Participant returns evms::Participant:
+    'participant' id=INT '{'
+        'nom' nom=STRING
+        'prenom' prenom=STRING
+        'email' email=STRING
+    '}'
+;
+
+Evenement returns evms::Evenement:
+    'evenement' id=INT '{'
+        'titre' titre=STRING
+        'description' description=STRING
+        'dateDebut' dateDebut=Date
+        'dateFin' dateFin=Date
+        'enseignant' enseignant=[evms::Enseignant|RefID]
+        'lieu' lieu=[evms::Lieu|RefID]
+    '}'
+;
+
+Inscription returns evms::Inscription:
+    'inscription' id=INT '{'
+        'date' dateInscription=Date
+        'statut' statut=STRING
+        'evenement' evenement=[evms::Evenement|RefID]
+        'participant' participant=[evms::Participant|RefID]
+    '}'
+;
+
+Date returns ecore::EDate:
+    STRING
+;
+
+RefID returns ecore::EString:
+    INT
+;

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?eclipse version="3.0"?>
 <plugin>
-  <extension point="org.eclipse.sirius.componentization.viewpoint">
-    <viewpoint
-          id="EVMS.design.viewpoint"
-          name="EVMS Viewpoint"
-          modelFile="description/eVMS.odesign">
-    </viewpoint>
+  <extension point="org.eclipse.sirius.componentization">
+    <component class="EVMS.design.Activator"
+               id="EVMS.design"
+	       name="EVMS">
+    </component>
   </extension>
 </plugin>
