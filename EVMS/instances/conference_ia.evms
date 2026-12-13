@@ -1,22 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<eVMS:Evenement xmi:version="2.0"
+<eVMS:EVMS xmi:version="2.0"
     xmlns:xmi="http://www.omg.org/XMI"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:eVMS="http://www.example.org/eVMS"
-    xmi:id="ev_conference"
-    id="101"
-    titre="Conférence Nationale sur l'IA et l'IDM"
-    description="Conférence plénière regroupant universitaires et industriels"
-    dateDebut="2026-12-20T08:30:00.000+0100"
-    dateFin="2026-12-20T18:00:00.000+0100">
+    xmlns:eVMS="http://www.example.org/eVMS">
+
+  <enseignants id="1" nom="Amrani" prenom="Nadia" email="nadia@example.com" evenements="//@evenements.0"/>
+
+  <lieux id="1" nom="Amphi A" adresse="Faculté des Sciences" capacite="150" evenements="//@evenements.0"/>
+
+  <participants id="1" nom="Bennani" prenom="Sara" email="sara@example.com" inscriptions="//@inscriptions.0"/>
+  <participants id="2" nom="Chami" prenom="Yassine" email="yassine@example.com" inscriptions="//@inscriptions.1"/>
+
+  <evenements
+      id="101"
+      titre="Conférence Nationale sur l'IA et l'IDM"
+      description="Conférence plénière regroupant universitaires et industriels"
+      dateDebut="2026-12-20T08:30:00.000+0100"
+      dateFin="2026-12-20T18:00:00.000+0100"
+      enseignant="//@enseignants.0"
+      lieu="//@lieux.0"
+      inscriptions="//@inscriptions.0 //@inscriptions.1"/>
+
   <inscriptions
-      xmi:id="insc_conf_1"
       id="1"
       dateInscription="2026-12-10T10:00:00.000+0100"
-      statut="CONFIRMED"/>
+      statut="CONFIRMED"
+      evenement="//@evenements.0"
+      participant="//@participants.0"/>
+
   <inscriptions
-      xmi:id="insc_conf_2"
       id="2"
       dateInscription="2026-12-11T14:20:00.000+0100"
-      statut="PENDING"/>
-</eVMS:Evenement>
+      statut="PENDING"
+      evenement="//@evenements.0"
+      participant="//@participants.1"/>
+</eVMS:EVMS>

@@ -1,121 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="2.0"
+<eVMS:EVMS xmi:version="2.0"
     xmlns:xmi="http://www.omg.org/XMI"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:eVMS="http://www.example.org/eVMS">
 
-  <!-- ========================================== -->
-  <!-- Enseignants organisateurs                  -->
-  <!-- ========================================== -->
-  <eVMS:Enseignant
-      xmi:id="ens_1"
+  <!-- Enseignants organisateurs -->
+  <enseignants
       id="1"
       nom="AIT LAHCEN"
       prenom="Youssef"
       email="y.aitlahcen@uiz.ac.ma"
-      evenements="ev_1"/>
+      evenements="//@evenements.0"/>
 
-  <eVMS:Enseignant
-      xmi:id="ens_2"
+  <enseignants
       id="2"
       nom="EL AMRANI"
       prenom="Karim"
       email="k.elamrani@uiz.ac.ma"
-      evenements="ev_2"/>
+      evenements="//@evenements.1"/>
 
-  <!-- ========================================== -->
-  <!-- Lieux des événements                       -->
-  <!-- ========================================== -->
-  <eVMS:Lieu
-      xmi:id="lieu_1"
+  <!-- Lieux des événements -->
+  <lieux
       id="1"
       nom="Amphithéâtre A"
       adresse="Faculté des Sciences, Agadir"
       capacite="250"
-      evenements="ev_1"/>
+      evenements="//@evenements.0"/>
 
-  <eVMS:Lieu
-      xmi:id="lieu_2"
+  <lieux
       id="2"
       nom="Salle Séminaire IT"
       adresse="Centre d'Excellence IT, Bloc C"
       capacite="45"
-      evenements="ev_2"/>
+      evenements="//@evenements.1"/>
 
-  <!-- ========================================== -->
-  <!-- Participants inscrits                      -->
-  <!-- ========================================== -->
-  <eVMS:Participant
-      xmi:id="part_1"
+  <!-- Participants inscrits -->
+  <participants
       id="1"
       nom="Allabouch"
       prenom="Anas"
       email="anas.allabouch@edu.uiz.ac.ma"
-      inscriptions="insc_1 insc_3"/>
+      inscriptions="//@inscriptions.0 //@inscriptions.2"/>
 
-  <eVMS:Participant
-      xmi:id="part_2"
+  <participants
       id="2"
       nom="Bennani"
       prenom="Sara"
       email="sara.bennani@edu.uiz.ac.ma"
-      inscriptions="insc_2"/>
+      inscriptions="//@inscriptions.1"/>
 
-  <eVMS:Participant
-      xmi:id="part_3"
+  <participants
       id="3"
       nom="Chami"
       prenom="Yassine"
       email="yassine.chami@edu.uiz.ac.ma"
-      inscriptions="insc_4"/>
+      inscriptions="//@inscriptions.3"/>
 
-  <!-- ========================================== -->
-  <!-- Événements avec Inscriptions contenues     -->
-  <!-- ========================================== -->
-  <eVMS:Evenement
-      xmi:id="ev_1"
+  <!-- Événements -->
+  <evenements
       id="1"
       titre="Séminaire Ingénierie Dirigée par les Modèles"
       description="Introduction avancée aux concepts MDE: EMF, Sirius, Xtext et Acceleo."
       dateDebut="2026-12-10T09:00:00.000+0100"
       dateFin="2026-12-10T17:00:00.000+0100"
-      enseignant="ens_1"
-      lieu="lieu_1">
-    <inscriptions
-        xmi:id="insc_1"
-        id="1"
-        dateInscription="2026-12-01T10:00:00.000+0100"
-        statut="CONFIRMED"
-        participant="part_1"/>
-    <inscriptions
-        xmi:id="insc_2"
-        id="2"
-        dateInscription="2026-12-02T11:30:00.000+0100"
-        statut="CONFIRMED"
-        participant="part_2"/>
-  </eVMS:Evenement>
+      enseignant="//@enseignants.0"
+      lieu="//@lieux.0"
+      inscriptions="//@inscriptions.0 //@inscriptions.1"/>
 
-  <eVMS:Evenement
-      xmi:id="ev_2"
+  <evenements
       id="2"
       titre="Workshop Langages Dédiés (DSL) avec Xtext"
       description="Session pratique sur la définition d'un DSL et la génération de code SQL."
       dateDebut="2026-12-15T14:00:00.000+0100"
       dateFin="2026-12-15T18:00:00.000+0100"
-      enseignant="ens_2"
-      lieu="lieu_2">
-    <inscriptions
-        xmi:id="insc_3"
-        id="3"
-        dateInscription="2026-12-05T09:15:00.000+0100"
-        statut="PENDING"
-        participant="part_1"/>
-    <inscriptions
-        xmi:id="insc_4"
-        id="4"
-        dateInscription="2026-12-06T14:45:00.000+0100"
-        statut="CONFIRMED"
-        participant="part_3"/>
-  </eVMS:Evenement>
+      enseignant="//@enseignants.1"
+      lieu="//@lieux.1"
+      inscriptions="//@inscriptions.2 //@inscriptions.3"/>
 
-</xmi:XMI>
+  <!-- Inscriptions -->
+  <inscriptions
+      id="1"
+      dateInscription="2026-12-01T10:00:00.000+0100"
+      statut="CONFIRMED"
+      evenement="//@evenements.0"
+      participant="//@participants.0"/>
+
+  <inscriptions
+      id="2"
+      dateInscription="2026-12-02T11:30:00.000+0100"
+      statut="CONFIRMED"
+      evenement="//@evenements.0"
+      participant="//@participants.1"/>
+
+  <inscriptions
+      id="3"
+      dateInscription="2026-12-05T09:15:00.000+0100"
+      statut="PENDING"
+      evenement="//@evenements.1"
+      participant="//@participants.0"/>
+
+  <inscriptions
+      id="4"
+      dateInscription="2026-12-06T14:45:00.000+0100"
+      statut="CONFIRMED"
+      evenement="//@evenements.1"
+      participant="//@participants.2"/>
+
+</eVMS:EVMS>

@@ -1,0 +1,90 @@
+[comment encoding = UTF-8 /]
+[module generate('http://www.example.org/eVMS')/]
+
+[query private sqlText(value : String) : String =
+    if value.oclIsUndefined() then 'NULL' else
+        invoke('EVMS.acceleo.services.SqlServices', 'quote(java.lang.String)', Sequence{value})
+    endif
+/]
+
+[query private sqlDate(value : OclAny) : String =
+    if value.oclIsUndefined() then 'NULL' else
+        invoke('EVMS.acceleo.services.SqlServices', 'formatDate(java.util.Date)', Sequence{value})
+    endif
+/]
+
+[template public generateElement(systeme : EVMS)]
+[comment @main/]
+[file ('evms.sql', false, 'UTF-8')]
+PRAGMA foreign_keys = ON;
+BEGIN;
+
+CREATE TABLE enseignant (
+    id INTEGER PRIMARY KEY,
+    nom TEXT,
+    prenom TEXT,
+    email TEXT
+);
+
+CREATE TABLE lieu (
+    id INTEGER PRIMARY KEY,
+    nom TEXT,
+    adresse TEXT,
+    capacite INTEGER
+);
+
+CREATE TABLE participant (
+    id INTEGER PRIMARY KEY,
+    nom TEXT,
+    prenom TEXT,
+    email TEXT
+);
+
+CREATE TABLE evenement (
+    id INTEGER PRIMARY KEY,
+    titre TEXT,
+    description TEXT,
+    date_debut TEXT,
+    date_fin TEXT,
+    enseignant_id INTEGER NOT NULL REFERENCES enseignant(id),
+    lieu_id INTEGER NOT NULL REFERENCES lieu(id)
+);
+
+CREATE TABLE inscription (
+    id INTEGER PRIMARY KEY,
+    date_inscription TEXT,
+    statut TEXT,
+    evenement_id INTEGER NOT NULL REFERENCES evenement(id),
+    participant_id INTEGER NOT NULL REFERENCES participant(id)
+);
+
+[for (enseignant : Enseignant | systeme.enseignants)]
+INSERT INTO enseignant (id, nom, prenom, email)
+VALUES ([enseignant.id/], [sqlText(enseignant.nom)/], [sqlText(enseignant.prenom)/], [sqlText(enseignant.email)/]);
+[/for]
+
+[for (lieu : Lieu | systeme.lieux)]
+INSERT INTO lieu (id, nom, adresse, capacite)
+VALUES ([lieu.id/], [sqlText(lieu.nom)/], [sqlText(lieu.adresse)/], [lieu.capacite/]);
+[/for]
+
+[for (participant : Participant | systeme.participants)]
+INSERT INTO participant (id, nom, prenom, email)
+VALUES ([participant.id/], [sqlText(participant.nom)/], [sqlText(participant.prenom)/], [sqlText(participant.email)/]);
+[/for]
+
+[for (evenement : Evenement | systeme.evenements)]
+INSERT INTO evenement (id, titre, description, date_debut, date_fin, enseignant_id, lieu_id)
+VALUES ([evenement.id/], [sqlText(evenement.titre)/], [sqlText(evenement.description)/],
+        [sqlDate(evenement.dateDebut)/], [sqlDate(evenement.dateFin)/], [evenement.enseignant.id/], [evenement.lieu.id/]);
+[/for]
+
+[for (inscription : Inscription | systeme.inscriptions)]
+INSERT INTO inscription (id, date_inscription, statut, evenement_id, participant_id)
+VALUES ([inscription.id/], [sqlDate(inscription.dateInscription)/], [sqlText(inscription.statut)/],
+        [inscription.evenement.id/], [inscription.participant.id/]);
+[/for]
+
+COMMIT;
+[/file]
+[/template]
